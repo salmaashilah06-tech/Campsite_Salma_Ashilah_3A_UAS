@@ -7,210 +7,286 @@
 <style>
     .campsite-home {
         font-family: Arial, sans-serif;
-        color: #343C35;
-        background: #F7F5EF;
+        color: #303A32;
+        background: #F0EEE5;
+        width: 100%;
+        min-height: 100vh;
+        overflow: hidden;
     }
 
-    .campsite-hero {
-        min-height: 570px;
+    .campsite-home * {
+        box-sizing: border-box;
+    }
+
+    .cs-hero {
+        min-height: 620px;
         display: flex;
         align-items: center;
-        padding: 80px 8%;
+        padding: 90px 9%;
         background:
-            linear-gradient(90deg, rgba(30, 43, 34, .78), rgba(30, 43, 34, .08)),
-            url('https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=1800&q=85');
+            linear-gradient(
+                90deg,
+                rgba(24, 39, 29, .82),
+                rgba(24, 39, 29, .20)
+            ),
+            url('/images/campsite-hero.jpeg');
         background-size: cover;
-        background-position: center;
+        background-position: center 55%;
     }
 
-    .hero-content {
+    .cs-hero-content {
         max-width: 650px;
         color: white;
     }
 
-    .hero-tag {
+    .cs-label {
         display: inline-block;
+        color: #DDBE79;
         font-size: 12px;
+        font-weight: bold;
         letter-spacing: 3px;
-        font-weight: 700;
-        color: #E6C77A;
-        margin-bottom: 22px;
+        margin-bottom: 20px;
     }
 
-    .hero-content h1 {
-        font-size: clamp(40px, 6vw, 68px);
-        font-weight: 700;
+    .cs-hero h1 {
+        font-size: clamp(42px, 6vw, 72px);
         line-height: 1.12;
-        margin-bottom: 22px;
+        font-weight: 700;
+        margin-bottom: 24px;
+        color: #FFFFFF;
     }
 
-    .hero-content p {
+    .cs-hero p {
         font-size: 16px;
-        line-height: 1.8;
+        line-height: 1.9;
+        color: #F2F1EA;
         max-width: 520px;
-        color: #F2F2ED;
-        margin-bottom: 32px;
+         margin-bottom: 32px;
     }
-
-    .btn-explore {
+    
+    .cs-button {
         display: inline-block;
-        background: #657C63;
-        color: white;
-        padding: 14px 28px;
-        border-radius: 5px;
+        padding: 15px 28px;
+        border-radius: 6px;
+        background: #D4B36D;
+        color: #263A2D;
+        font-weight: bold;
         text-decoration: none;
-        font-weight: 600;
         transition: .3s;
     }
 
-    .btn-explore:hover {
-        background: #52664F;
-        color: white;
-        transform: translateY(-2px);
+    .cs-button:hover {
+        background: #E8CB8A;
+        color: #263A2D;
+        transform: translateY(-3px);
     }
-
-    .intro-section {
-        padding: 85px 8%;
+    .cs-intro {
+        padding: 90px 9%;
         text-align: center;
-        background: #F7F5EF;
+        background: #F0EEE5;
     }
 
-    .section-label {
+    .cs-section-label {
         color: #A68A4D;
-        letter-spacing: 3px;
         font-size: 11px;
-        font-weight: 700;
+        letter-spacing: 3px;
+        font-weight: bold;
     }
 
-    .intro-section h2,
-    .location-section h2 {
-        color: #343C35;
-        font-size: 34px;
+    .cs-intro h2,
+    .cs-gallery h2,
+    .cs-experience h2 {
+        font-size: 35px;
+        color: #303A32;
+        margin: 15px 0;
         font-weight: 700;
-        margin: 14px 0;
+        line-height: 1.3;
     }
 
-    .intro-section p {
-        max-width: 650px;
+    .cs-intro p {
+        max-width: 720px;
         margin: auto;
         color: #747A70;
+        line-height: 1.9;
+        font-size: 15px;
+    }
+
+    .cs-features {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 22px;
+        padding: 0 9% 90px;
+        background: #F0EEE5;
+    }
+
+    .cs-feature {
+        background: #E6E9DF;
+        padding: 35px 25px;
+        border-radius: 12px;
+        text-align: center;
+        border: 1px solid #DDE1D5;
+        transition: .3s;
+    }
+
+    .cs-feature:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 25px rgba(0,0,0,.07);
+    }
+
+    .cs-feature-icon {
+        font-size: 34px;
+        margin-bottom: 17px;
+    }
+
+    .cs-feature h3 {
+        font-size: 18px;
+        margin-bottom: 12px;
+        color: #354638;
+    }
+
+    .cs-feature p {
+        font-size: 14px;
         line-height: 1.8;
-    }
-
-    .location-section {
-        padding: 70px 8%;
-        background: #FFFFFF;
-    }
-
-    .location-heading {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 20px;
-        margin-bottom: 35px;
-    }
-
-    .location-heading p {
-        color: #777D73;
+        color: #747A70;
         margin: 0;
     }
 
-    .location-grid {
+    /* EXPERIENCE */
+    .cs-experience {
+        padding: 85px 9%;
+        background: #E6E9DF;
         display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 25px;
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+        gap: 60px;
     }
 
-    .location-card {
-        background: #F7F5EF;
-        border-radius: 10px;
-        overflow: hidden;
-        transition: .3s;
-    }
-
-    .location-card:hover {
-        transform: translateY(-5px);
-        box-shadow: 0 12px 25px rgba(0,0,0,.08);
-    }
-
-    .location-card img {
+    .cs-experience img {
         width: 100%;
-        height: 220px;
+        height: 430px;
         object-fit: cover;
+        object-position: center 55%;
+        border-radius: 12px;
         display: block;
     }
 
-    .location-info {
-        padding: 22px;
-    }
-
-    .location-info h3 {
-        font-size: 19px;
-        font-weight: 700;
-        color: #343C35;
-        margin-bottom: 10px;
-    }
-
-    .location-info p {
-        color: #777D73;
-        font-size: 14px;
-        line-height: 1.6;
-        margin-bottom: 18px;
-    }
-
-    .btn-location {
-        display: inline-block;
-        color: #657C63;
-        font-weight: 700;
-        text-decoration: none;
-        font-size: 14px;
-    }
-
-    .btn-location:hover {
-        color: #A68A4D;
-    }
-
-    .cta-section {
-        margin: 65px 8%;
-        padding: 65px 25px;
-        border-radius: 12px;
-        text-align: center;
-        background: #E9EDE4;
-    }
-
-    .cta-section h2 {
-        font-size: 32px;
-        color: #343C35;
-        font-weight: 700;
-        margin-bottom: 15px;
-    }
-
-    .cta-section p {
+    .cs-experience-text p {
         color: #747A70;
-        margin-bottom: 25px;
+        font-size: 15px;
+        line-height: 1.9;
+        margin: 20px 0 28px;
     }
 
-    @media (max-width: 768px) {
-        .campsite-hero {
-            min-height: 480px;
-            padding: 55px 7%;
+    .cs-gallery {
+        padding: 90px 9%;
+        text-align: center;
+        background: #F0EEE5;
+    }
+
+    .cs-gallery-desc {
+        color: #747A70;
+        margin: 12px 0 38px;
+        font-size: 15px;
+        line-height: 1.8;
+    }
+
+    .cs-gallery-grid {
+        display: grid;
+        grid-template-columns: 1.2fr 1fr;
+        gap: 22px;
+    }
+
+    .cs-gallery-item {
+        overflow: hidden;
+        border-radius: 12px;
+        height: 350px;
+    }
+
+    .cs-gallery-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: .4s;
+        display: block;
+    }
+
+    .cs-gallery-item:hover img {
+        transform: scale(1.04);
+    }
+
+    /* CTA */
+    .cs-cta {
+        margin: 0 9% 90px;
+        padding: 75px 25px;
+        text-align: center;
+        border-radius: 14px;
+        background: #294735;
+        color: white;
+    }
+
+    .cs-cta h2 {
+        font-size: 34px;
+        margin: 18px 0;
+        color: #FFFFFF;
+    }
+
+    .cs-cta p {
+        color: #E1E7DF;
+        line-height: 1.9;
+        margin-bottom: 30px;
+    }
+
+    @media(max-width: 768px) {
+
+        .cs-hero {
+            min-height: 500px;
+            padding: 65px 7%;
+            background-position: center;
         }
 
-        .location-grid {
+        .cs-intro {
+            padding: 65px 7%;
+        }
+
+        .cs-intro h2,
+        .cs-gallery h2 {
+            font-size: 28px;
+        }
+
+        .cs-features {
+            grid-template-columns: 1fr;
+            padding: 0 7% 65px;
+        }
+
+        .cs-experience {
+            grid-template-columns: 1fr;
+            padding: 65px 7%;
+            gap: 30px;
+        }
+
+        .cs-experience img {
+            height: 320px;
+        }
+
+        .cs-gallery {
+            padding: 65px 7%;
+        }
+
+        .cs-gallery-grid {
             grid-template-columns: 1fr;
         }
 
-        .location-heading {
-            display: block;
+        .cs-gallery-item {
+            height: 280px;
         }
 
-        .intro-section,
-        .location-section {
-            padding: 55px 7%;
+        .cs-cta {
+            margin: 0 5% 65px;
+            padding: 55px 20px;
         }
 
-        .cta-section {
-            margin: 40px 5%;
+        .cs-cta h2 {
+            font-size: 27px;
         }
     }
 </style>
@@ -218,138 +294,171 @@
 <div class="campsite-home">
 
     {{-- HERO --}}
-    <section class="campsite-hero">
-        <div class="hero-content">
+    <section class="cs-hero">
+        <div class="cs-hero-content">
 
-            <span class="hero-tag">
-                DISCOVER THE BEAUTY OF NATURE
+            <span class="cs-label">
+                WELCOME TO CAMPSITE
             </span>
 
             <h1>
-                Find Your Escape<br>
+                Find Your Peace
                 in Nature.
             </h1>
 
             <p>
-                Temukan tempat camping terbaik untuk beristirahat,
-                menikmati keindahan alam, dan menciptakan kenangan
-                bersama orang-orang tersayang.
+                Temukan tempat camping terbaik untuk menikmati
+                keindahan alam, merasakan ketenangan, dan
+                menciptakan kenangan bersama orang tersayang.
             </p>
 
             <a href="{{ route('user.lokasi.index') }}"
-               class="btn-explore">
+               class="cs-button">
                 Jelajahi Lokasi →
             </a>
 
         </div>
     </section>
 
+
     {{-- INTRO --}}
-    <section class="intro-section">
+    <section class="cs-intro">
 
-        <span class="section-label">ABOUT CAMPSITE</span>
+        <span class="cs-section-label">
+            ABOUT CAMPSITE
+        </span>
 
-        <h2>Lebih Dekat dengan Alam</h2>
+        <h2>Temukan Ketenangan di Alam</h2>
 
         <p>
-            Campsite hadir untuk membantu Anda menemukan
-            tempat camping yang sesuai dengan keinginan.
-            Nikmati suasana alam, udara segar, dan pengalaman
-            berkemah yang lebih mudah melalui layanan reservasi kami.
+            Campsite merupakan platform pemesanan lokasi camping
+            yang membantu Anda menemukan tempat berkemah sesuai
+            kebutuhan. Nikmati pengalaman berlibur di alam terbuka
+            dengan proses pencarian dan reservasi yang lebih mudah.
         </p>
 
     </section>
 
-    {{-- PILIHAN LOKASI --}}
-    <section class="location-section">
 
-        <div class="location-heading">
-            <div>
-                <span class="section-label">EXPLORE DESTINATION</span>
-                <h2>Temukan Lokasi Camping</h2>
-                <p>Pilih tempat terbaik untuk petualangan Anda berikutnya.</p>
-            </div>
+    {{-- KEUNGGULAN --}}
+    <section class="cs-features">
 
-            <a href="{{ route('user.lokasi.index') }}"
-               class="btn-location">
-                Lihat Semua Lokasi →
-            </a>
+        <div class="cs-feature">
+            <div class="cs-feature-icon">🌿</div>
+            <h3>Suasana Alam</h3>
+            <p>
+                Temukan lokasi camping dengan pemandangan
+                alam yang indah dan suasana menenangkan.
+            </p>
         </div>
 
-        <div class="location-grid">
+        <div class="cs-feature">
+            <div class="cs-feature-icon">🏕️</div>
+            <h3>Pilihan Lokasi</h3>
+            <p>
+                Jelajahi berbagai pilihan tempat camping
+                sesuai kebutuhan dan keinginan Anda.
+            </p>
+        </div>
 
-            <div class="location-card">
+        <div class="cs-feature">
+            <div class="cs-feature-icon">📅</div>
+            <h3>Reservasi Mudah</h3>
+            <p>
+                Cari lokasi, lihat informasi, dan lakukan
+                pemesanan melalui satu platform.
+            </p>
+        </div>
+
+    </section>
+
+
+    {{-- EXPERIENCE --}}
+    <section class="cs-experience">
+
+        <div>
+            <img
+                src="{{ asset('images/campsite-sunset.jpeg') }}"
+                alt="Pemandangan danau saat matahari terbenam">
+        </div>
+
+        <div class="cs-experience-text">
+
+            <span class="cs-section-label">
+                EXPERIENCE THE NATURE
+            </span>
+
+            <h2>
+                Lebih dari Sekadar Tempat Berkemah
+            </h2>
+
+            <p>
+                Luangkan waktu sejenak dari kesibukan sehari-hari.
+                Nikmati udara segar, pemandangan danau, serta
+                suasana alam yang memberikan pengalaman berbeda
+                bersama keluarga maupun teman.
+            </p>
+
+            <a href="{{ route('user.lokasi.index') }}"
+               class="cs-button">
+                Temukan Lokasi →
+            </a>
+
+        </div>
+
+    </section>
+
+
+    {{-- GALERI --}}
+    <section class="cs-gallery">
+
+        <span class="cs-section-label">
+            CAMPING MOMENTS
+        </span>
+
+        <h2>Keindahan Alam Menanti Anda</h2>
+
+        <p class="cs-gallery-desc">
+            Nikmati suasana camping dan pemandangan alam
+            yang menjadi bagian dari petualangan Anda.
+        </p>
+
+        <div class="cs-gallery-grid">
+
+            <div class="cs-gallery-item">
                 <img
-                    src="https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=800&q=85"
-                    alt="Suasana camping di alam">
-
-                <div class="location-info">
-                    <h3>Camping di Alam Terbuka</h3>
-                    <p>
-                        Nikmati suasana berkemah dengan pemandangan
-                        alam yang menenangkan.
-                    </p>
-                    <a href="{{ route('user.lokasi.index') }}"
-                       class="btn-location">
-                        Jelajahi Lokasi →
-                    </a>
-                </div>
+                    src="{{ asset('images/campsite-hero.jpeg') }}"
+                    alt="Penginapan camping di tepi danau">
             </div>
 
-            <div class="location-card">
+            <div class="cs-gallery-item">
                 <img
-                    src="https://images.unsplash.com/photo-1449158743715-0a90ebb6d2d8?auto=format&fit=crop&w=800&q=85"
-                    alt="Pemandangan hutan">
-
-                <div class="location-info">
-                    <h3>Suasana Hutan</h3>
-                    <p>
-                        Rasakan ketenangan dan kesegaran udara
-                        di tengah lingkungan alam.
-                    </p>
-                    <a href="{{ route('user.lokasi.index') }}"
-                       class="btn-location">
-                        Jelajahi Lokasi →
-                    </a>
-                </div>
-            </div>
-
-            <div class="location-card">
-                <img
-                    src="https://images.unsplash.com/photo-1504851149312-7a075b496cc7?auto=format&fit=crop&w=800&q=85"
-                    alt="Pemandangan perkemahan">
-
-                <div class="location-info">
-                    <h3>Petualangan Camping</h3>
-                    <p>
-                        Ciptakan pengalaman baru bersama keluarga
-                        maupun teman-teman.
-                    </p>
-                    <a href="{{ route('user.lokasi.index') }}"
-                       class="btn-location">
-                        Jelajahi Lokasi →
-                    </a>
-                </div>
+                    src="{{ asset('images/campsite-sunset.jpeg') }}"
+                    alt="Suasana matahari terbenam di area camping">
             </div>
 
         </div>
 
     </section>
 
+
     {{-- CTA --}}
-    <section class="cta-section">
+    <section class="cs-cta">
 
-        <span class="section-label">YOUR NEXT ADVENTURE</span>
+        <span class="cs-section-label">
+            YOUR NEXT ADVENTURE
+        </span>
 
-        <h2>Waktunya Menjelajahi Alam!</h2>
+        <h2>Petualangan Alam Dimulai di Sini</h2>
 
         <p>
-            Temukan lokasi camping favorit dan mulai
-            rencanakan petualangan Anda bersama Campsite.
+            Temukan lokasi camping favorit Anda dan
+            rencanakan pengalaman berkemah berikutnya
+            bersama Campsite.
         </p>
 
         <a href="{{ route('user.lokasi.index') }}"
-           class="btn-explore">
+           class="cs-button">
             Pesan Tempat Sekarang →
         </a>
 

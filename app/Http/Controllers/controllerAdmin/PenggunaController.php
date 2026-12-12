@@ -16,6 +16,7 @@ class PenggunaController extends Controller
         $users = User::query()
             ->when($request->filled('cari'), function ($q) use ($request) {
                 $cari = $request->cari;
+
                 $q->where(function ($qq) use ($cari) {
                     $qq->where('name', 'like', "%{$cari}%")
                        ->orWhere('email', 'like', "%{$cari}%");
@@ -29,7 +30,7 @@ class PenggunaController extends Controller
     }
 
     // Menampilkan detail satu pengguna
-    public function show($id)
+    public function show(int $id)
     {
         $user = User::findOrFail($id);
 
@@ -37,7 +38,7 @@ class PenggunaController extends Controller
     }
 
     // Menampilkan formulir edit pengguna
-    public function edit($id)
+    public function edit(int $id)
     {
         $user = User::findOrFail($id);
 
@@ -45,7 +46,7 @@ class PenggunaController extends Controller
     }
 
     // Menyimpan perubahan data pengguna
-    public function update(Request $request, $id)
+    public function update(Request $request, int $id)
     {
         $user = User::findOrFail($id);
 
@@ -62,18 +63,22 @@ class PenggunaController extends Controller
     }
 
     // Menghapus pengguna
-    public function destroy(Request $request, $id)
+    public function destroy(Request $request, int $id)
     {
         $user = User::findOrFail($id);
 
         // Admin tidak boleh menghapus akunnya sendiri
         if ($user->id === $request->user()->id) {
-            return back()->withErrors(['hapus' => 'Kamu tidak bisa menghapus akunmu sendiri.']);
+            return back()->withErrors([
+                'hapus' => 'Kamu tidak bisa menghapus akunmu sendiri.'
+            ]);
         }
 
-        // Pengguna yang punya riwayat pemesanan tidak dihapus supaya data tetap utuh
+        // Pengguna yang punya riwayat pemesanan tidak dihapus
         if (Booking::where('user_id', $user->id)->exists()) {
-            return back()->withErrors(['hapus' => 'Pengguna ini punya riwayat pemesanan, tidak bisa dihapus.']);
+            return back()->withErrors([
+                'hapus' => 'Pengguna ini punya riwayat pemesanan, tidak bisa dihapus.'
+            ]);
         }
 
         $user->delete();

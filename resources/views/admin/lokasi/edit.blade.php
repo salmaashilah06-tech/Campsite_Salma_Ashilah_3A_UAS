@@ -5,10 +5,14 @@
 
 @section('content')
 <div class="box">
-    <form method="POST" action="{{ route('admin.lokasi.update', $lokasi->id) }}" enctype="multipart/form-data">
+    <form method="POST"
+        action="{{ route('admin.lokasi.update', $lokasi->id) }}"
+        enctype="multipart/form-data">
+
         @csrf
         @method('PUT')
-        @include('admin.lokasi._form')
+
+        @include('admin.lokasi.form')
     </form>
 </div>
 @endsection

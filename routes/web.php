@@ -38,7 +38,7 @@ use App\Http\Controllers\controllerAdmin\ProfilController;
 
 
 // ==================================================
-// A. ROUTE PUBLIK (bisa dibuka tanpa login)
+// A. ROUTE PUBLIK
 // ==================================================
 
 // 1. BERANDA
@@ -87,7 +87,7 @@ Route::post('/logout', [AuthController::class, 'logout'])
 
 
 // ==================================================
-// C. ROUTE USER (wajib login)
+// C. ROUTE USER (WAJIB LOGIN)
 // ==================================================
 
 Route::middleware('auth')->group(function () {
@@ -160,10 +160,13 @@ Route::middleware('auth')->group(function () {
 
 
 // ==================================================
-// D. ROUTE ADMIN (wajib login dan role admin)
+// D. ROUTE ADMIN (WAJIB LOGIN DAN ROLE ADMIN)
 // ==================================================
 
-Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
+Route::middleware(['auth', 'admin'])
+    ->prefix('admin')
+    ->name('admin.')
+    ->group(function () {
 
     // 1. DASHBOARD
     Route::get('/dashboard', [DashboardController::class, 'index'])
@@ -183,6 +186,11 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::post('/lokasi', [AdminLokasiController::class, 'store'])
         ->name('lokasi.store');
 
+    // DETAIL LOKASI
+    Route::get('/lokasi/{id}', [AdminLokasiController::class, 'show'])
+        ->name('lokasi.show');
+
+    // EDIT LOKASI
     Route::get('/lokasi/{id}/edit', [AdminLokasiController::class, 'edit'])
         ->name('lokasi.edit');
 

@@ -16,9 +16,11 @@ class LocationAvailabilitySeeder extends Seeder
                 LocationAvailability::firstOrCreate(
                     [
                         'location_id' => $location->id,
-                        'date'        => Carbon::today()->addDays($i)->toDateString(),
+                        'date' => Carbon::today()->addDays($i)->toDateString(),
                     ],
-                    ['available_slots' => 5]
+                    [
+                        'available_slots' => $location->total_slots ?? 1,
+                    ]
                 );
             }
         }

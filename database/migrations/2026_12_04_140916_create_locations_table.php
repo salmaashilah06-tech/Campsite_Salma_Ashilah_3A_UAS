@@ -8,15 +8,28 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::table('locations', function (Blueprint $table) {
-            $table->unsignedInteger('total_slots')->default(1)->after('capacity'); // Jumlah slot/petak tersedia
+        Schema::create('locations', function (Blueprint $table) {
+            $table->id();
+
+            $table->foreignId('category_id')
+                ->constrained('categories')
+                ->cascadeOnDelete();
+
+            $table->string('name');
+            $table->text('description')->nullable();
+            $table->string('address');
+            $table->decimal('price_per_night', 12, 2);
+            $table->unsignedInteger('capacity');
+            $table->unsignedInteger('total_slots')->default(1);
+            $table->string('image')->nullable();
+            $table->boolean('is_active')->default(true);
+
+            $table->timestamps();
         });
     }
 
     public function down(): void
     {
-        Schema::table('locations', function (Blueprint $table) {
-            $table->dropColumn('total_slots');
-        });
+        Schema::dropIfExists('locations');
     }
 };

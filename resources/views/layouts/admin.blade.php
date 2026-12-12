@@ -5,14 +5,29 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>@yield('title', 'Dashboard Admin') | Campsite</title>
+    <title>@yield('title', 'Dashboard Admin') | CampsiteSalma</title>
 
-    <!-- Google Fonts -->
+    <!-- Google Fonts: Plus Jakarta Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <style>
+        :root {
+            --pine: #1e422f;
+            --pine-dark: #132b1e;
+            --pine-soft: #2b5940;
+            --sage: #dce4d6;
+            --sage-light: #e9efe4;
+            --cream-bg: #f3f0e6;
+            --cream-card: #fbf9f3;
+            --cream-border: #e0d9c8;
+            --amber: #e5b354;
+            --terracotta: #c25438;
+            --ink: #262522;
+            --ink-muted: #66635b;
+        }
+
         * {
             margin: 0;
             padding: 0;
@@ -20,83 +35,106 @@
         }
 
         body {
-            font-family: 'Poppins', sans-serif;
-            background: #f4f6f9;
-            color: #2d3436;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--cream-bg);
+            background-image: radial-gradient(rgba(30, 66, 47, 0.05) 1px, transparent 0);
+            background-size: 24px 24px;
+            color: var(--ink);
+            font-size: 14px;
+            line-height: 1.6;
         }
 
-        /* SIDEBAR */
+        /* ================= SIDEBAR ================= */
         .sidebar {
-            width: 250px;
+            width: 255px;
             height: 100vh;
-            background: #173f35;
-            color: white;
+            background: var(--pine);
+            color: #fbf9f3;
             position: fixed;
             top: 0;
             left: 0;
-            padding: 25px 18px;
+            padding: 24px 16px;
             overflow-y: auto;
+            border-right: 1px solid var(--pine-dark);
+            z-index: 100;
         }
 
         .brand {
-            font-size: 23px;
-            font-weight: 700;
-            text-align: center;
-            margin-bottom: 35px;
-            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            font-size: 19px;
+            font-weight: 800;
+            letter-spacing: 0.4px;
+            margin-bottom: 28px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid rgba(251, 249, 243, 0.12);
+            color: #fbf9f3;
         }
 
         .brand span {
-            color: #f4c95d;
+            color: var(--amber);
         }
 
         .menu-title {
-            font-size: 11px;
-            color: #a9c0b8;
-            margin: 22px 10px 10px;
+            font-size: 10.5px;
+            font-weight: 700;
+            color: #9cb3a4;
+            margin: 20px 12px 8px;
             text-transform: uppercase;
-            letter-spacing: 1px;
+            letter-spacing: 1.4px;
         }
 
         .sidebar a {
             display: flex;
             align-items: center;
-            gap: 12px;
-            color: #dce8e3;
+            gap: 11px;
+            color: #e2dfd5;
             text-decoration: none;
-            padding: 12px 14px;
-            border-radius: 8px;
-            margin-bottom: 5px;
+            padding: 11px 14px;
+            border-radius: 10px;
+            margin-bottom: 4px;
             font-size: 13px;
-            transition: 0.2s;
+            font-weight: 500;
+            transition: all 0.2s ease;
         }
 
-        .sidebar a:hover,
+        .sidebar a:hover {
+            background: rgba(251, 249, 243, 0.1);
+            color: #ffffff;
+        }
+
         .sidebar a.active {
-            background: #f4c95d;
-            color: #173f35;
+            background: var(--amber);
+            color: #182b20;
+            font-weight: 700;
         }
 
-        /* MAIN CONTENT */
+        /* ================= MAIN CONTENT ================= */
         .main-content {
-            margin-left: 250px;
+            margin-left: 255px;
             min-height: 100vh;
+            display: flex;
+            flex-direction: column;
         }
 
-        /* TOPBAR */
+        /* ================= TOPBAR ================= */
         .topbar {
-            height: 75px;
-            background: white;
+            height: 76px;
+            background: var(--cream-card);
+            border-bottom: 1px solid var(--cream-border);
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 0 30px;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+            padding: 0 32px;
         }
 
         .topbar h2 {
             font-size: 18px;
-            font-weight: 600;
+            font-weight: 800;
+            color: var(--pine);
+            letter-spacing: -0.01em;
         }
 
         .admin-info {
@@ -104,100 +142,227 @@
             align-items: center;
             gap: 12px;
             font-size: 13px;
+            background: var(--cream-bg);
+            border: 1px solid var(--cream-border);
+            padding: 6px 14px 6px 7px;
+            border-radius: 99px;
         }
 
         .admin-avatar {
-            width: 38px;
-            height: 38px;
+            width: 34px;
+            height: 34px;
             border-radius: 50%;
-            background: #173f35;
-            color: white;
+            background: var(--pine);
+            color: #fbf9f3;
             display: flex;
             justify-content: center;
             align-items: center;
-            font-weight: 600;
+            font-weight: 700;
+            font-size: 13px;
         }
 
-        /* PAGE CONTENT */
+        .admin-name strong {
+            color: var(--ink);
+            font-size: 13px;
+        }
+
+        .admin-name small {
+            color: var(--ink-muted);
+            font-size: 11px;
+        }
+
+        /* ================= PAGE CONTENT ================= */
         .content {
-            padding: 30px;
+            flex: 1;
+            padding: 30px 32px;
         }
 
         .page-heading {
-            margin-bottom: 25px;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--cream-border);
         }
 
         .page-heading h1 {
             font-size: 24px;
-            color: #173f35;
-            margin-bottom: 5px;
+            font-weight: 800;
+            color: var(--pine);
+            margin-bottom: 4px;
+            letter-spacing: -0.02em;
         }
 
         .page-heading p {
-            font-size: 13px;
-            color: #7f8c8d;
+            font-size: 13.5px;
+            color: var(--ink-muted);
         }
 
-        /* CARD */
-        .card {
-            background: white;
-            border-radius: 12px;
-            padding: 22px;
-            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+        /* ================= GLOBAL CARD, TABLE, FORM & BUTTON ================= */
+        .card, .bg-white {
+            background: var(--cream-card) !important;
+            border: 1px solid var(--cream-border) !important;
+            border-radius: 16px !important;
+            padding: 24px;
+            box-shadow: 0 6px 20px rgba(30, 66, 47, 0.04) !important;
             margin-bottom: 20px;
         }
 
-        /* FOOTER */
+        .card h1, .card h2, .card h3, .card h4, .card h5 {
+            color: var(--pine);
+            font-weight: 700;
+        }
+
+        .card p, .card span, .card small {
+            color: var(--ink-muted);
+        }
+
+        /* Tabel di semua halaman admin */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--cream-card);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        table thead th {
+            background: var(--pine) !important;
+            color: #fbf9f3 !important;
+            font-weight: 600;
+            font-size: 12.5px;
+            text-align: left;
+            padding: 13px 16px;
+        }
+
+        table tbody td {
+            padding: 13px 16px;
+            border-bottom: 1px solid var(--cream-border);
+            color: var(--ink);
+            font-size: 13.5px;
+            vertical-align: middle;
+        }
+
+        table tbody tr:hover td {
+            background: var(--sage-light);
+        }
+
+        /* Input & Select di halaman admin */
+        input[type="text"],
+        input[type="email"],
+        input[type="password"],
+        input[type="number"],
+        input[type="date"],
+        input[type="search"],
+        input[type="file"],
+        textarea,
+        select,
+        .form-control,
+        .form-select {
+            background-color: var(--cream-bg) !important;
+            border: 1px solid #d6cebc !important;
+            color: var(--ink) !important;
+            border-radius: 10px !important;
+            padding: 10px 14px;
+            font-family: inherit;
+            font-size: 13.5px;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        input:focus, textarea:focus, select:focus,
+        .form-control:focus, .form-select:focus {
+            background-color: #ffffff !important;
+            border-color: var(--pine) !important;
+            box-shadow: 0 0 0 3px rgba(30, 66, 47, 0.1) !important;
+        }
+
+        /* Tombol umum */
+        .btn-primary, .btn-success {
+            background: var(--pine) !important;
+            border: 1px solid var(--pine) !important;
+            color: #fbf9f3 !important;
+            font-weight: 600;
+            border-radius: 9px;
+            padding: 9px 18px;
+        }
+
+        .btn-primary:hover, .btn-success:hover {
+            background: var(--pine-dark) !important;
+        }
+
+        .btn-warning {
+            background: var(--amber) !important;
+            border: 1px solid var(--amber) !important;
+            color: #182b20 !important;
+            font-weight: 700;
+            border-radius: 9px;
+        }
+
+        .btn-danger {
+            background: var(--terracotta) !important;
+            border: 1px solid var(--terracotta) !important;
+            color: #ffffff !important;
+            font-weight: 600;
+            border-radius: 9px;
+        }
+
+        /* ================= FOOTER ================= */
         .footer {
-            padding: 20px 30px;
-            color: #95a5a6;
-            font-size: 12px;
+            padding: 20px 32px;
+            border-top: 1px solid var(--cream-border);
+            color: var(--ink-muted);
+            font-size: 12.5px;
             text-align: center;
         }
 
-        /* BUTTON LOGOUT */
+        /* ================= BUTTON LOGOUT ================= */
         .logout-form {
-            margin-top: 25px;
+            margin-top: 24px;
+            padding-top: 16px;
+            border-top: 1px solid rgba(251, 249, 243, 0.12);
         }
 
         .logout-button {
             width: 100%;
-            border: none;
-            background: #a94442;
-            color: white;
-            padding: 12px;
-            border-radius: 8px;
+            border: 1px solid rgba(251, 249, 243, 0.2);
+            background: rgba(194, 84, 56, 0.25);
+            color: #fbf9f3;
+            padding: 11px;
+            border-radius: 10px;
             cursor: pointer;
             font-family: inherit;
             font-size: 13px;
+            font-weight: 600;
+            transition: 0.2s;
         }
 
         .logout-button:hover {
-            background: #873936;
+            background: var(--terracotta);
+            border-color: var(--terracotta);
+            color: #ffffff;
         }
 
-        /* RESPONSIVE */
+        /* ================= RESPONSIVE ================= */
         @media (max-width: 768px) {
             .sidebar {
-                width: 200px;
+                width: 205px;
             }
 
             .main-content {
-                margin-left: 200px;
+                margin-left: 205px;
             }
 
             .content {
-                padding: 18px;
+                padding: 20px;
             }
 
             .topbar {
-                padding: 0 18px;
+                padding: 0 20px;
             }
         }
 
         @media (max-width: 550px) {
             .sidebar {
-                width: 65px;
+                width: 66px;
                 padding: 20px 8px;
             }
 
@@ -222,7 +387,7 @@
             }
 
             .main-content {
-                margin-left: 65px;
+                margin-left: 66px;
             }
 
             .admin-info .admin-name {
@@ -240,7 +405,7 @@
     <aside class="sidebar">
 
         <div class="brand">
-            CAMP<span>SITE</span>
+           CAMPSITE<span>SALMA</span>
         </div>
 
         <div class="menu-title">Menu Utama</div>
@@ -331,7 +496,7 @@
 
         <!-- FOOTER -->
         <footer class="footer">
-            &copy; {{ date('Y') }} Campsite Reservation System. All Rights Reserved.
+            &copy; {{ date('Y') }} Campsite Salma · Reservation System.
         </footer>
 
     </main>

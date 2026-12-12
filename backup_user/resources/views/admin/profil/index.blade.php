@@ -8,7 +8,7 @@
 
 <div class="ad-wrap" style="max-width:800px">
     <div class="ad-head">
-        <h3 class="ad-title">Profil Admin</h3>
+        <h3 class="ad-title">Profil Admin</h3> 
     </div>
 
     @if (session('sukses'))

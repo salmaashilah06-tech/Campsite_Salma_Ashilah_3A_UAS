@@ -6,7 +6,6 @@ use Illuminate\Database\Eloquent\Model;
 
 class Location extends Model
 {
-    // Menentukan kolom yang boleh diisi
     protected $fillable = [
         'category_id',
         'name',
@@ -14,23 +13,28 @@ class Location extends Model
         'address',
         'price_per_night',
         'capacity',
+        'total_slots',
         'image',
         'is_active',
     ];
 
-    // Relasi lokasi dimiliki oleh satu kategori
+    protected $casts = [
+        'is_active' => 'boolean',
+        'total_slots' => 'integer',
+        'capacity' => 'integer',
+        'price_per_night' => 'integer',
+    ];
+
     public function category()
     {
         return $this->belongsTo(Category::class);
     }
 
-    // Relasi lokasi memiliki banyak data ketersediaan
     public function availabilities()
     {
         return $this->hasMany(LocationAvailability::class);
     }
 
-    // Relasi lokasi memiliki banyak pemesanan
     public function bookings()
     {
         return $this->hasMany(Booking::class);

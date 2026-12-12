@@ -1,107 +1,288 @@
-<?php
+@extends('layouts.admin')
 
-namespace App\Http\Controllers\controllerUser;
+@section('title', 'Detail Lokasi')
+@section('header', 'Detail Lokasi Camping')
 
-use App\Http\Controllers\Controller;
-use App\Models\Booking;
-use App\Models\Location;
-use Carbon\Carbon;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Str;
-
-class ReservasiController extends Controller
-{
-    // Menampilkan formulir pemesanan lokasi camping
-    public function create($id)
-    {
-        $location = Location::with('category')
-            ->where('is_active', true)
-            ->findOrFail($id);
-
-        return view('user.reservasi.create', compact('location'));
+@push('styles')
+<style>
+    .detail-wrapper {
+        background: #fffaf5;
+        padding: 26px;
+        border-radius: 14px;
+        box-shadow: 0 3px 12px rgba(70, 50, 35, 0.07);
     }
 
-    // Menyimpan data reservasi
-    public function store(Request $request)
-    {
-        $data = $request->validate([
-            'location_id'    => ['required', 'exists:locations,id'],
-            'check_in_date'  => ['required', 'date', 'after_or_equal:today'],
-            'check_out_date' => ['required', 'date', 'after:check_in_date'],
-            'guest_count'    => ['required', 'integer', 'min:1', 'max:100'],
-            'slot_count'     => ['required', 'integer', 'min:1', 'max:20'],
-            'notes'          => ['nullable', 'string', 'max:500'],
-        ]);
+    .detail-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-bottom: 24px;
+    }
 
-        // Transaksi + lock mencegah dua pemesan mengambil slot terakhir bersamaan
-        $hasil = DB::transaction(function () use ($data, $request) {
-            $location = Location::where('is_active', true)
-                ->lockForUpdate()
-                ->findOrFail($data['location_id']);
+    .detail-header h4 {
+        color: #49372b;
+        font-weight: 700;
+        margin: 0;
+    }
 
-            // Jumlah tamu tidak boleh melebihi kapasitas semua slot yang dipesan
-            if ($data['guest_count'] > $location->capacity * $data['slot_count']) {
-                return ['error' => ['guest_count' => 'Jumlah tamu melebihi kapasitas lokasi.']];
-            }
+    .detail-header p {
+        color: #8b796b;
+        margin: 5px 0 0;
+        font-size: 14px;
+    }
 
-            // Hitung slot yang sudah terpakai pada rentang tanggal yang tumpang tindih
-            $slotTerpakai = Booking::where('location_id', $location->id)
-                ->whereNotIn('status', ['cancelled'])
-                ->where('check_in_date', '<', $data['check_out_date'])
-                ->where('check_out_date', '>', $data['check_in_date'])
-                ->sum('slot_count');
+    .foto-lokasi {
+        width: 100%;
+        height: 330px;
+        object-fit: cover;
+        border-radius: 13px;
+    }
 
-            $slotTersisa = $location->total_slots - $slotTerpakai;
+    .foto-kosong {
+        height: 330px;
+        background: #f3eadf;
+        color: #8b7563;
+        border-radius: 13px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
 
-            if ($data['slot_count'] > $slotTersisa) {
-                return ['error' => [
-                    'slot_count' => $slotTersisa > 0
-                        ? "Slot tersisa pada tanggal tersebut hanya {$slotTersisa}."
-                        : 'Slot pada tanggal tersebut sudah penuh.',
-                ]];
-            }
+    .info-item {
+        padding: 13px 15px;
+        background: #fff;
+        border: 1px solid #eee5dc;
+        border-radius: 10px;
+        height: 100%;
+    }
 
-            $malam = (int) Carbon::parse($data['check_in_date'])
-                ->diffInDays(Carbon::parse($data['check_out_date']));
+    .info-label {
+        color: #9b8878;
+        font-size: 12px;
+        margin-bottom: 6px;
+    }
 
-            $total = $location->price_per_night * $malam * $data['slot_count'];
+    .info-value {
+        color: #49372b;
+        font-weight: 600;
+        font-size: 15px;
+        overflow-wrap: anywhere;
+    }
 
-            // Pastikan kode booking unik
-            do {
-                $kode = 'CMP-' . now()->format('ymd') . '-' . strtoupper(Str::random(5));
-            } while (Booking::where('booking_code', $kode)->exists());
+    .slot-box {
+        background: #f5e8d9;
+        border: 1px solid #ead5c0;
+    }
 
-            $booking = Booking::create([
-                'user_id'        => $request->user()->id,
-                'location_id'    => $location->id,
-                'booking_code'   => $kode,
-                'check_in_date'  => $data['check_in_date'],
-                'check_out_date' => $data['check_out_date'],
-                'guest_count'    => $data['guest_count'],
-                'slot_count'     => $data['slot_count'],
-                'total_price'    => $total,
-                'status'         => 'pending',
-                'notes'          => $data['notes'] ?? null,
-            ]);
+    .slot-number {
+        color: #99613d;
+        font-size: 23px;
+        font-weight: 700;
+    }
 
-            return ['booking' => $booking];
-        });
+    .badge-status {
+        display: inline-block;
+        padding: 6px 13px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+    }
 
-        if (isset($hasil['error'])) {
-            return back()->withErrors($hasil['error'])->withInput();
+    .badge-aktif {
+        background: #e1efe2;
+        color: #397247;
+    }
+
+    .badge-nonaktif {
+        background: #f8e4df;
+        color: #a04438;
+    }
+
+    .deskripsi-box {
+        background: #fff;
+        border: 1px solid #eee5dc;
+        border-radius: 10px;
+        padding: 18px;
+        color: #665548;
+        line-height: 1.7;
+        overflow-wrap: anywhere;
+    }
+
+    .btn-detail {
+        display: inline-block;
+        padding: 10px 20px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 600;
+        border: none;
+    }
+
+    .btn-kembali {
+        background: #eee7df;
+        color: #49372b;
+    }
+
+    .btn-kembali:hover {
+        background: #e2d5c8;
+        color: #49372b;
+    }
+
+    .btn-edit {
+        background: #b77b50;
+        color: white;
+    }
+
+    .btn-edit:hover {
+        background: #99613d;
+        color: white;
+    }
+
+    @media (max-width: 768px) {
+        .detail-wrapper {
+            padding: 16px;
         }
 
-        return redirect()->route('user.reservasi.konfirmasi', $hasil['booking']->id);
+        .foto-lokasi,
+        .foto-kosong {
+            height: 240px;
+        }
     }
+</style>
+@endpush
 
-    // Menampilkan konfirmasi pemesanan
-    public function konfirmasi(Request $request, $id)
-    {
-        $booking = Booking::with('location')
-            ->where('user_id', $request->user()->id)
-            ->findOrFail($id);
+@section('content')
 
-        return view('user.reservasi.konfirmasi', compact('booking'));
-    }
-}
+<div class="detail-wrapper">
+
+    <div class="detail-header">
+        <div>
+            <h4>Informasi Lokasi Camping</h4>
+            <p>Detail lengkap informasi dan jumlah slot lokasi camping.</p>
+        </div>
+
+        <a href="{{ route('admin.lokasi.index') }}"
+           class="btn-detail btn-kembali">
+            Kembali
+        </a>
+    </div>
+
+    <div class="row g-4">
+
+        {{-- Foto Lokasi --}}
+        <div class="col-lg-5">
+            @if ($lokasi->image)
+                <img
+                    src="{{ asset('storage/' . $lokasi->image) }}"
+                    alt="{{ $lokasi->name }}"
+                    class="foto-lokasi"
+                >
+            @else
+                <div class="foto-kosong">
+                    Foto lokasi belum tersedia.
+                </div>
+            @endif
+        </div>
+
+        {{-- Informasi Lokasi --}}
+        <div class="col-lg-7">
+
+            <h4 class="fw-bold mb-4" style="color:#49372b;">
+                {{ $lokasi->name }}
+            </h4>
+
+            <div class="row g-3">
+
+                <div class="col-md-6">
+                    <div class="info-item">
+                        <div class="info-label">Kategori</div>
+                        <div class="info-value">
+                            {{ $lokasi->category->name ?? '-' }}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="info-item">
+                        <div class="info-label">Harga per Malam</div>
+                        <div class="info-value">
+                            Rp {{ number_format($lokasi->price_per_night, 0, ',', '.') }}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="info-item">
+                        <div class="info-label">Kapasitas</div>
+                        <div class="info-value">
+                            {{ $lokasi->capacity }} orang
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="info-item">
+                        <div class="info-label">Alamat</div>
+                        <div class="info-value">
+                            {{ $lokasi->address }}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="info-item slot-box">
+                        <div class="info-label">Total Slot Camping</div>
+                        <div class="slot-number">
+                            {{ $lokasi->total_slots ?? 1 }} Slot
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="info-item">
+                        <div class="info-label">Status Lokasi</div>
+                        <div class="mt-1">
+                            @if ($lokasi->is_active)
+                                <span class="badge-status badge-aktif">
+                                    Aktif
+                                </span>
+                            @else
+                                <span class="badge-status badge-nonaktif">
+                                    Nonaktif
+                                </span>
+                            @endif
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        {{-- Deskripsi --}}
+        <div class="col-12">
+            <hr style="border-color:#eadfd4;">
+
+            <h5 class="fw-bold mb-3" style="color:#49372b;">
+                Deskripsi Lokasi
+            </h5>
+
+            <div class="deskripsi-box">
+                {{ $lokasi->description ?: 'Belum ada deskripsi lokasi.' }}
+            </div>
+        </div>
+
+        {{-- Tombol --}}
+        <div class="col-12 text-end">
+            <a href="{{ route('admin.lokasi.edit', $lokasi->id) }}"
+               class="btn-detail btn-edit">
+                Edit Lokasi
+            </a>
+        </div>
+
+    </div>
+
+</div>
+
+@endsection

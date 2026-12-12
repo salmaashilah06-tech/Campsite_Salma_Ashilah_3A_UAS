@@ -7,7 +7,7 @@
 <div class="box">
     <form method="POST" action="{{ route('admin.lokasi.store') }}" enctype="multipart/form-data">
         @csrf
-        @include('admin.lokasi._form')
+        @include('admin.lokasi.form')
     </form>
 </div>
 @endsection

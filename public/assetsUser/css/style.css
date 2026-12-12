@@ -188,7 +188,6 @@ font-size: 22px;
 height: 50px;
 line-height: 47px;
 opacity: 1;
--ms-filter: "progid:DXImageTransform.Microsoft.Alpha(Opacity=100)";
 position: fixed;
 right: 5px;
 text-align: center;
@@ -225,8 +224,6 @@ margin-top: 0px;
 }
 .btn_one i{margin-right:5px;display:none;}
 }
-.btn_two {}
-.btn_two:hover{}
 /*END BTN*/
 /*
 * ----------------------------------------------------------------------------------------
@@ -272,12 +269,12 @@ margin-top: 0px;
     z-index: 999;
     position: fixed;
     opacity: .98;
-    -ms-filter:"progid:DXImageTransform.Microsoft.Alpha(Opacity=98)";
     width: 100%;
     top: 0;
     -webkit-animation: fadeInDown 800ms;
     animation: fadeInDown 800ms;
     -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
     border-radius: 0px;
     background: #fff;
 	box-shadow: 10px 15px 18px rgba(23, 23, 36, 0.03);
@@ -285,8 +282,6 @@ margin-top: 0px;
 
 @media only screen and (max-width:960px){
 #navigation.navbar-fixed{display:none;}
-}
-#main-menu{
 }
 #main-menu ul{
 	list-style-type: none;
@@ -332,7 +327,6 @@ margin-top: 0px;
 	list-style: outside none none;
 	margin:  0;
 	opacity: 0;
-	-ms-filter:"progid:DXImageTransform.Microsoft.Alpha(Opacity=0)";
 	padding:10px;
 	position: absolute;
 	text-align: left;
@@ -377,7 +371,6 @@ margin-top: 0px;
 #navigation #main-menu ul li:hover ul,
 #navigation #main-menu ul li ul li:hover > ul{
 	opacity: 1;
-	-ms-filter: "progid:DXImageTransform.Microsoft.Alpha(Opacity=100)"; 
 	visibility: visible;
 	top: 100%;
 }
@@ -585,7 +578,6 @@ border: 1px solid #525fe1!important;
 	bottom: 0;
 	left:5%;
 }
-.hero-text-img2{}
 @media only screen and (max-width:960px) { 
 .hero-text-img2 img{display:none;}
 }
@@ -845,7 +837,6 @@ color: #2D36BB;
 .home_ps2 h2{font-weight:500;}
 /*START CATEGORY LIST*/
 .top_cat__area{padding-bottom:50px;}
-.cat_list{}
 .cat_list ul{text-align: center;}
 .cat_list li {
 	background: #fff;
@@ -914,7 +905,6 @@ transition: all 0.25s ease-out;
 	display: inline-block;
 	transition: 0.3s;
 }
-.cat_list_two p{}
 /*END HOME TWO CATEGORY CSS*/
 /*
 * ----------------------------------------------------------------------------------------
@@ -998,7 +988,6 @@ transition: all 0.25s ease-out;
 }
 }
 /*START SINGLE COURSE SIDEBAR CSS*/
-.course_features{}
 .course_features h3 {
 	font-weight: 800;
 	margin-bottom: 20px;
@@ -1007,7 +996,6 @@ transition: all 0.25s ease-out;
 	text-align: center;
 	padding: 20px 10px;
 }
-.course_features ul{}
 .course_features ul li {
 	/* font-weight: 600; */
 	padding-top: 10px;
@@ -1066,8 +1054,6 @@ border-bottom:1px solid #eee;
 	font-weight: 800;
 	font-size: 20px;
 }
-.single_langu{}
-.single_langu input{}
 .single_langu span a {
 	color: #1a2d62;
 	display: inline-block;
@@ -1424,11 +1410,9 @@ margin:30px 0;
 }
 /*END SINGLE EVENT DESIGN*/
 /*START SINGLE EVENT DESIGN*/
-.single_event_single{}
 .single_event_single img {
 	width: 100%;
 }
-.single_event_text_single{}
 
 .single_event_text_single h4{
 font-size: 36px;
@@ -1436,7 +1420,6 @@ font-weight: 700;
 margin-bottom: 20px;
 margin-top: 20px;
 }
-.single_event_text_single{}
 .single_event_text_single span i{
 color:#525fe1;
 margin-right:8px;
@@ -1455,7 +1438,6 @@ font-size: 36px;
 font-weight: 700;
 margin-bottom: 15px;
 }
-.single_event_text_single_description p{}
 .event_info {
 	border: 1px solid #eee;
 	padding: 10px;
@@ -1493,7 +1475,6 @@ width: 45px;
 }
 .event_info ul li p{overflow: hidden;}
 
-.event_info_price{}
 .event_info_price h4{
 background: #525fe1 none repeat scroll 0 0;
 border-radius: 5px;
@@ -1532,7 +1513,6 @@ text-align: center;
 	border-radius: 5px;
 	box-shadow: 10px 15px 18px rgba(23, 23, 36, 0.03);
 }
-.partner_title {}
 .partner_title h3 {
 	font-weight: 600;
 	font-size: 24px;
@@ -1540,7 +1520,6 @@ text-align: center;
 }
 .partner_title h3 span{color:#525fe1;}
 .partner {margin-top: 20px;}
-.partner a img {}
 /*END PARTNER CSS*/
 
 /*START VIDEO CSS*/
@@ -1745,7 +1724,6 @@ position: relative;
     position: absolute;
     bottom: 0;
 }
-.our-team .social-links li{}
 .our-team .social-links li a {
 	padding: 15px;
 	color: #fff;
@@ -1769,7 +1747,6 @@ position: relative;
 @media only screen and (max-width: 960px){
     .our-team{ margin-bottom:30px; }
 }
-.sth_det2{}
 .sth_det2 > span {
 	color: #525fe1;
 	display: inline-block;
@@ -1803,9 +1780,6 @@ margin-bottom: 50px;
 width: 100%;
 }
 }
-.single_agent_content{
-
-}
 .agent_social {
   margin-top: 30px;
   overflow: hidden;
@@ -1829,7 +1803,6 @@ width: 100%;
 margin-bottom: 20px;
 overflow: hidden;
 }
-.single_agent_content ul{}
 .single_agent_content ul li {
 	color: #1a2d62;
 	line-height: 40px;
@@ -1874,7 +1847,6 @@ margin-right: 5px;
 	width: 60px;
 	margin-bottom: 20px;
 }
-.testimonial_content{}
 .testimonial_content h3 {
 	font-weight: 600;
 	font-size: 20px;
@@ -2036,7 +2008,6 @@ margin-bottom:20px;
 padding-left:10px;
 color: #525fe1;}
 
-.arti_sp{}
 .arti_sp h2 {
 	margin-top: 30px;
 	font-weight: 700;
@@ -2044,10 +2015,8 @@ color: #525fe1;}
 	margin-bottom: 30px;
 }
 .arti_sp img{margin-bottom:30px;width:100%;}
-.arti_sp p{}
 .share_sp{margin-top: 30px;overflow: hidden;}
 .share_sp h4{font-weight: 600;margin-bottom: 25px;}
-.share_sp ul{}
 .share_sp ul li{float: left;}
 .share_sp ul li a {
 	color: #fff;
@@ -2060,7 +2029,6 @@ color: #525fe1;}
 	margin-right: 10px;
 }
 .share_sp ul li a:hover{background:#1a2d62;}
-.share_sp ul li a span{}
 /*START BLOG SIDEBAR DESIGN*/
 .blog_search {
 	background: #fff;
@@ -2130,7 +2098,6 @@ color: #1a2d62;
 /*END NEWSLETTER FORM*/
 
 /*Popular post*/
-.sidebar_title{}
 .sidebar_title h4 {
 	font-size: 16px;
 	font-weight: 800;
@@ -2173,7 +2140,6 @@ overflow: hidden;
 /*End Popular post*/
 
 /*Start Social media*/
-.single_social{}
 .social_item{
 padding:8px 12px;
 border-radius:4px;
@@ -2188,8 +2154,6 @@ border-radius:4px;
 	-ms-grid-columns: minmax(0, 1fr) 10px minmax(0, 1fr);
 	grid-template-columns: repeat(2, minmax(0, 1fr));
 }
-.single_social ul li{}
-.single_social ul li a{}
 .single_social ul li a i{color:#fff;font-size:12px;}
 .item-list{
 float: right;
@@ -2212,9 +2176,6 @@ font-size:13px;
 padding:8px 12px;
 border-radius:4px;
 background:#f2f2f2;
-}
-.single_category ul {
-
 }
 .single_category ul li {
 	line-height: 32px;
@@ -2321,10 +2282,7 @@ font-size: 18px;
 	overflow: hidden;
 }
 .single_comment p { margin-bottom: 0;overflow: hidden;}
-.comment-box {}
-.comment_form input, .comment_form textarea  {}
 
-.comment_form textarea {}
 @media only screen and (max-width:768px) { 
     .comment_form textarea { width: 100% }
 }
@@ -2362,7 +2320,6 @@ font-size: 18px;
     padding: 0;
     list-style: none;
 }
-.single_footer ul li{}
 .single_footer ul li a {
 	color: #0b104a;
 	-webkit-transition: all 0.3s ease 0s;
@@ -2509,7 +2466,6 @@ color: #fff;
 	margin-bottom: 10px;
 }
 .single_ins_content p{margin-bottom: 40px;color: #fff;}
-.single_ins_img{}
 .single_ins_img img {
 	width: 50%;
 }
@@ -2524,7 +2480,6 @@ color: #fff;
  * 14.START PRICING DESIGN
  * ----------------------------------------------------------------------------------------
  */
- .pricing-content{}
 .single-pricing{
 background:#fff;
 padding:40px 20px;
@@ -2575,7 +2530,6 @@ transform: translate(0, -10px);
 	font-size: 50px;
 	margin-bottom: 0px;
 }
-.single-pricing{}
 .single-pricing h5 {
 	font-size: 14px;
 	margin-bottom: 0px;
@@ -2669,11 +2623,9 @@ text-transform: capitalize;
 margin-bottom: 20px;
 font-weight: 700;
 }
-.single_address p{}
 .sa_one {background: #FFEFEE;}
 .sa_two {background: #ECEDFF;}
 .sa_three {background: #EAFEFF;}
-.map{}
 .map iframe {
 	width: 100%;
 	background: #fff;
@@ -2711,7 +2663,6 @@ font-weight: 700;
 	background: #fff;
 	margin-bottom: 20px;
 }
-.accordion-body{}
 .accordion-item:not(:first-of-type) {
 	border-top: 1px solid #FFEFEE;
 }
@@ -2733,6 +2684,55 @@ font-weight: 700;
 	        box-shadow: none !important;
 }
 .accordion-button:focus{-webkit-box-shadow: none !important;box-shadow: none !important;}
+
+/* HALAMAN KONTAK */
+
+.kontak-container {
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 20px;
+    color: #333;
+    line-height: 1.8;
+}
+
+.kontak-container h2,
+.kontak-container h3 {
+    color: #245b3b;
+}
+
+.kontak-container h2 {
+    margin-bottom: 10px;
+}
+
+.kontak-pembuka {
+    margin-bottom: 25px;
+}
+
+.kontak-info p,
+.kontak-sosmed p {
+    margin: 7px 0;
+}
+
+.kontak-container a {
+    color: #245b3b;
+    text-decoration: none;
+}
+
+.kontak-container a:hover {
+    text-decoration: underline;
+}
+
+.kontak-container hr {
+    border: 0;
+    border-top: 1px solid #ddd;
+    margin: 25px 0;
+}
+
+.kontak-penutup {
+    margin-top: 25px;
+}
+
+
 /* ----------------------------------------------------------------------------------------
 * 16.END FAQ DESIGN
 * ----------------------------------------------------------------------------------------
@@ -2743,7 +2743,6 @@ font-weight: 700;
 * 17.START ERROR PAGE DESIGN
 * ----------------------------------------------------------------------------------------
 */
-.error_page{}
 .error_page h2 {
 	font-weight: 800;
 	margin: 30px 0;
@@ -2789,7 +2788,6 @@ font-weight: 700;
 	font-weight: 700;
 	font-size: 50px;
 }
-.section-top-title ul {}
 .section-top-title ul li {color: #0b104a !important;display: inline-block; }
 .section-top-title ul li a { color: #525fe1!important;font-weight: 600; }
 .section-top-title ul li a:hover { color: #525fe1!important }

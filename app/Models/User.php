@@ -10,7 +10,7 @@ class User extends Authenticatable
 {
     use HasFactory, Notifiable;
 
-    // Menentukan kolom yang boleh diisi
+    // Kolom yang boleh diisi
     protected $fillable = [
         'name',
         'email',
@@ -18,13 +18,13 @@ class User extends Authenticatable
         'role',
     ];
 
-    // Menyembunyikan data sensitif
+    // Kolom yang disembunyikan
     protected $hidden = [
         'password',
         'remember_token',
     ];
 
-    // Mengatur tipe data kolom
+    // Pengaturan tipe data
     protected function casts(): array
     {
         return [
@@ -33,20 +33,20 @@ class User extends Authenticatable
         ];
     }
 
-    // Relasi pengguna memiliki banyak pemesanan
+    // Relasi User dengan Booking
     public function bookings()
     {
         return $this->hasMany(Booking::class);
     }
 
-    // Relasi pengguna memiliki banyak pesan kontak
+    // Relasi User dengan ContactMessage
     public function contactMessages()
     {
         return $this->hasMany(ContactMessage::class);
     }
 
-    // Memeriksa apakah pengguna merupakan admin
-    public function isAdmin()
+    // Memeriksa apakah akun merupakan Admin
+    public function isAdmin(): bool
     {
         return $this->role === 'admin';
     }

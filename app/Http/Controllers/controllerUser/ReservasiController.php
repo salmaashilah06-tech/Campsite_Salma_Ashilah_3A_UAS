@@ -35,81 +35,148 @@ class ReservasiController extends Controller
             'check_in_date'  => ['required', 'date', 'after_or_equal:today'],
             'check_out_date' => ['required', 'date', 'after:check_in_date'],
             'guest_count'    => ['required', 'integer', 'min:1', 'max:100'],
-            'slot_count'     => ['required', 'integer', 'min:1', 'max:20'],
+            'slot_count'     => ['required', 'integer', 'min:1'],
             'notes'          => ['nullable', 'string', 'max:500'],
         ]);
 
-        $checkIn  = Carbon::parse($data['check_in_date']);
+        $checkIn = Carbon::parse($data['check_in_date']);
         $checkOut = Carbon::parse($data['check_out_date']);
-        $malam    = (int) $checkIn->diffInDays($checkOut);
 
-        // Daftar tanggal malam menginap (tanggal check-out tidak dihitung)
+        $malam = (int) $checkIn->diffInDays($checkOut);
+
+        // Membuat daftar tanggal malam menginap
+        // Tanggal check-out tidak dihitung
         $tanggalMalam = [];
+
         for ($i = 0; $i < $malam; $i++) {
-            $tanggalMalam[] = $checkIn->copy()->addDays($i)->toDateString();
+            $tanggalMalam[] = $checkIn
+                ->copy()
+                ->addDays($i)
+                ->toDateString();
         }
 
-        $hasil = DB::transaction(function () use ($data, $request, $tanggalMalam, $malam) {
+        $hasil = DB::transaction(function () use (
+            $data,
+            $request,
+            $tanggalMalam,
+            $malam
+        ) {
+            // Mengunci data lokasi agar pemesanan bersamaan
+            // tidak menggunakan jumlah slot yang sama
             $location = Location::where('is_active', true)
+                ->lockForUpdate()
                 ->findOrFail($data['location_id']);
 
-            // Jumlah tamu tidak boleh melebihi kapasitas semua slot yang dipesan
-            if ($data['guest_count'] > $location->capacity * $data['slot_count']) {
-                return ['error' => ['guest_count' => 'Jumlah tamu melebihi kapasitas lokasi.']];
+            $totalSlot = (int) $location->total_slots;
+
+            // Memastikan jumlah slot yang dipesan tidak melebihi total slot
+            if ($data['slot_count'] > $totalSlot) {
+                return [
+                    'error' => [
+                        'slot_count' => "Jumlah slot yang tersedia hanya {$totalSlot} slot."
+                    ]
+                ];
             }
 
-            // Kunci baris ketersediaan supaya dua pemesan tidak lolos bersamaan
-            $ketersediaan = LocationAvailability::where('location_id', $location->id)
+            // Memeriksa kapasitas tamu
+            $kapasitasMaksimal = $location->capacity * $data['slot_count'];
+
+            if ($data['guest_count'] > $kapasitasMaksimal) {
+                return [
+                    'error' => [
+                        'guest_count' => 'Jumlah tamu melebihi kapasitas lokasi.'
+                    ]
+                ];
+            }
+
+            // Membuat data ketersediaan otomatis untuk tanggal
+            // yang belum memiliki data di database
+            foreach ($tanggalMalam as $tanggal) {
+                LocationAvailability::firstOrCreate(
+                    [
+                        'location_id' => $location->id,
+                        'date' => $tanggal,
+                    ],
+                    [
+                        'available_slots' => $totalSlot,
+                    ]
+                );
+            }
+
+            // Mengambil dan mengunci data ketersediaan slot
+            $ketersediaan = LocationAvailability::where(
+                    'location_id',
+                    $location->id
+                )
                 ->whereIn('date', $tanggalMalam)
                 ->lockForUpdate()
                 ->get()
-                ->keyBy(fn ($row) => $row->date->toDateString());
+                ->keyBy(function ($row) {
+                    return Carbon::parse($row->date)->toDateString();
+                });
 
+            // Memeriksa ketersediaan slot pada setiap malam
             foreach ($tanggalMalam as $tanggal) {
                 $baris = $ketersediaan->get($tanggal);
 
                 if (! $baris || $baris->available_slots < $data['slot_count']) {
                     $tgl = Carbon::parse($tanggal)->format('d-m-Y');
 
-                    return ['error' => [
-                        'slot_count' => "Slot tidak mencukupi pada tanggal {$tgl}.",
-                    ]];
+                    return [
+                        'error' => [
+                            'slot_count' => "Slot tidak mencukupi pada tanggal {$tgl}."
+                        ]
+                    ];
                 }
             }
 
-            // Kurangi slot untuk setiap malam yang dipesan
+            // Mengurangi slot pada setiap tanggal malam menginap
             LocationAvailability::where('location_id', $location->id)
                 ->whereIn('date', $tanggalMalam)
                 ->decrement('available_slots', $data['slot_count']);
 
-            $total = $location->price_per_night * $malam * $data['slot_count'];
+            // Menghitung total harga
+            $total = $location->price_per_night
+                * $malam
+                * $data['slot_count'];
 
-            // Pastikan kode booking unik
+            // Membuat kode booking unik
             do {
-                $kode = 'CMP-' . now()->format('ymd') . '-' . strtoupper(Str::random(5));
+                $kode = 'CMP-' . now()->format('ymd') . '-'
+                    . strtoupper(Str::random(5));
             } while (Booking::where('booking_code', $kode)->exists());
 
+            // Menyimpan data pemesanan
             $booking = Booking::create([
-                'user_id'        => $request->user()->id,
-                'location_id'    => $location->id,
-                'booking_code'   => $kode,
-                'check_in_date'  => $data['check_in_date'],
+                'user_id' => $request->user()->id,
+                'location_id' => $location->id,
+                'booking_code' => $kode,
+                'check_in_date' => $data['check_in_date'],
                 'check_out_date' => $data['check_out_date'],
-                'guest_count'    => $data['guest_count'],
-                'slot_count'     => $data['slot_count'],
-                'total_price'    => $total,
-                'status'         => 'pending',
-                'notes'          => $data['notes'] ?? null,
+                'guest_count' => $data['guest_count'],
+                'slot_count' => $data['slot_count'],
+                'total_price' => $total,
+                'status' => 'pending',
+                'notes' => $data['notes'] ?? null,
             ]);
 
-            return ['booking' => $booking];
+            return [
+                'booking' => $booking
+            ];
         });
 
+        // Menampilkan pesan jika pemesanan gagal
         if (isset($hasil['error'])) {
-            return back()->withErrors($hasil['error'])->withInput();
+            return back()
+                ->withErrors($hasil['error'])
+                ->withInput();
         }
 
-        return redirect()->route('user.reservasi.konfirmasi', $hasil['booking']->id);
+        // Menuju halaman konfirmasi
+        return redirect()->route(
+            'user.reservasi.konfirmasi',
+            $hasil['booking']->id
+        );
     }
 
     // Menampilkan konfirmasi pemesanan
@@ -126,18 +193,23 @@ class ReservasiController extends Controller
         return view('user.reservasi.konfirmasi', compact('booking'));
     }
 
-    // Membatalkan pemesanan milik user sendiri, slot dikembalikan
+    // Membatalkan pemesanan
+    // Pengembalian slot ditangani oleh method batalkan() di model Booking
     public function batal(Request $request, int $id)
     {
-        $booking = Booking::where('user_id', $request->user()->id)->findOrFail($id);
+        $booking = Booking::where('user_id', $request->user()->id)
+            ->findOrFail($id);
 
         if ($booking->status !== 'pending') {
-            return back()->withErrors(['status' => 'Hanya pemesanan berstatus pending yang bisa dibatalkan.']);
+            return back()->withErrors([
+                'status' => 'Hanya pemesanan berstatus pending yang bisa dibatalkan.'
+            ]);
         }
 
         $booking->batalkan();
 
-        return redirect()->route('user.pemesanan.index')
-            ->with('sukses', 'Pemesanan dibatalkan.');
+        return redirect()
+            ->route('user.pemesanan.index')
+            ->with('sukses', 'Pemesanan berhasil dibatalkan.');
     }
 }
